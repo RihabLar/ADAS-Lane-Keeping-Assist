@@ -1,9 +1,10 @@
 # ADAS Lane Keep Assist (LKA) Implementation
 
-This repository contains a classical computer vision baseline for **Lane Keep Assist (LKA)**, developed as part of the **Intelligent Field Robotic Systems (IFROS)** program. The project implements and compares two distinct pipelines—**Hough Transform** and **Sliding Window Polynomial Fitting**—to evaluate their effectiveness in real-world driving scenarios.
+
+This repository contains a classical computer vision baseline for **Lane Keep Assist (LKA)**, developed as part of the **Intelligent Field Robotic Systems (IFROS)** program. The project implements and compares two distinct pipelines, **Hough Transform** and **Sliding Window Polynomial Fitting**, to evaluate their effectiveness in real-world driving scenarios.
 
 ## 1. Project Overview
-The goal of this assignment is to develop a reliable lane detection system capable of identifying lane boundaries in real-time. By detecting these boundaries, the system can provide the necessary perception for corrective steering or driver alerts to prevent unintended lane departures.
+The goal of this assignment is to develop a reliable lane-detection system capable of identifying lane boundaries in real time. By detecting these boundaries, the system can provide the necessary perception for corrective steering or driver alerts to prevent unintended lane departures.
 
 ## 2. Technical Methodologies
 
@@ -12,15 +13,15 @@ A geometry-driven approach that identifies straight lane lines using edge detect
 * **Preprocessing**: Grayscale conversion and Gaussian blur to reduce image noise.
 * **Edge Detection**: Canny algorithm to extract strong gradients from lane markings.
 * **ROI Masking**: A trapezoidal region of interest focuses detection on the lower portion of the frame.
-* **Hough Line Transform**: Detects straight line segments which are then filtered by slope to distinguish left vs. right lanes.
+* **Hough Line Transform**: Detects straight line segments, which are then filtered by slope to distinguish left vs right lanes.
 * **Temporal Smoothing**: Exponential smoothing is applied to the slope and intercept to reduce frame-to-frame flicker.
 
 ### Method B: Sliding Window + Polynomial Fit (Advanced)
 A more robust geometric pipeline that explicitly models curved lanes by identifying lane pixels in a bird's-eye view.
-* **Thresholding**: Combines HLS color thresholding (isolating white/yellow paint) and Sobel gradients to create a binary mask.
+* **Thresholding**: Combines HLS colour thresholding (isolating white/yellow paint) and Sobel gradients to create a binary mask.
 * **Perspective Transform**: Warps the camera view into a top-down "bird's-eye" perspective where lanes appear parallel.
 * **Histogram Analysis**: Uses a pixel intensity histogram to locate the base of each lane.
-* **Sliding Windows**: Iteratively collects lane pixels and centers windows based on the mean x-position of detected pixels.
+* **Sliding Windows**: Iteratively collects lane pixels and centres windows based on the mean x-position of detected pixels.
 * **2nd Order Polynomial Fitting**: Fits a curve to the collected pixels for high-accuracy tracking.
 
 ---
@@ -97,7 +98,6 @@ Evaluation was performed across four distinct video clips.
 * **Author**: Rihab Laroussi
 * **Supervisor**: Zoltán Istenes
 * **Date**: November 2025
-* [cite_start]**Date**: November 2025 [cite: 12]
 
 ---
 
